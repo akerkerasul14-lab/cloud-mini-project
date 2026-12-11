@@ -4,10 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Тапсырмалар тізімі</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f4f8;
+        }
+        h1 {
+            color: #1e3a8a;
+        }
+        input {
+            width: 60%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        li {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        a {
+            color: #2563eb;
+            margin-left: 10px;
+        }
+        s {
+            color: gray;
+        }
+    </style>
 </head>
 <body>
     <h1>Ақеркенің жеке тапсырмалары</h1>
-    <p>Ақеркенің жеке тапсырмалардын басқаруға арналған веб-қосымша.</p>
+    <p>Ақеркенің жеке тапсырмаларын басқаруға арналған веб-қосымша.</p>
+
+    <p>Барлық тапсырмалар саны: {{ tasks | length }}</p>
+    <p>Орындалған тапсырмалар саны: {{ tasks | selectattr('done') | list | length }}</p>
 
     <form method="post">
         <input name="title" placeholder="Жаңа тапсырма" required>
@@ -29,5 +73,10 @@
         <li>Әзірге тапсырма жоқ.</li>
         {% endfor %}
     </ul>
+
+    <hr>
+    <p>Әзірлеуші: Ақерке</p>
+    <p>Пән: Бұлтты есептеулер</p>
+    <p>Зертханалық жұмыс №15</p>
 </body>
 </html>
